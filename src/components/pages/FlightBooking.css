@@ -3,9 +3,44 @@
   min-height: 80vh;
 }
 
+.flight-hero {
+  background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2070&q=80');
+  background-size: cover;
+  background-position: center;
+  color: white;
+  padding: 5rem 0;
+  position: relative;
+  margin-bottom: 3rem;
+}
+
+.flight-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.4) 100%);
+  pointer-events: none;
+}
+
+.flight-hero-content {
+  position: relative;
+  z-index: 1;
+}
+
 .card {
-  border-radius: 10px;
+  border-radius: 15px;
   border: none;
+  overflow: hidden;
+}
+
+.booking-card {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  margin-top: -100px;
+  background-color: white;
+  position: relative;
+  z-index: 2;
 }
 
 .feature-icon {
@@ -23,13 +58,155 @@
 .btn-primary {
   padding: 0.75rem 1.5rem;
   font-weight: 500;
+  border-radius: 30px;
+}
+
+.flight-info {
+  padding: 5rem 0;
 }
 
 .flight-info .card {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 15px;
+  padding: 1.5rem;
 }
 
 .flight-info .card:hover {
   transform: translateY(-5px);
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.popular-routes {
+  background-color: #ffffff;
+  padding: 5rem 0;
+}
+
+.route-card {
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.route-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.route-card img {
+  height: 200px;
+  object-fit: cover;
+}
+
+.route-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.route-cities {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.route-price {
+  color: #0d6efd;
+  font-weight: bold;
+}
+
+.testimonials {
+  background-color: #f8f9fa;
+  padding: 5rem 0;
+}
+
+.testimonial-card {
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  background-color: white;
+}
+
+.testimonial-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 1rem;
+}
+
+.testimonial-rating {
+  color: #ffc107;
+  margin-bottom: 1rem;
+}
+
+.testimonial-quote {
+  font-style: italic;
+  margin-bottom: 1.5rem;
+  color: #6c757d;
+}
+
+.form-check-input:checked {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+}
+
+/* Flight Details Section Styles */
+.flight-details-section {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+.flight-path {
+  position: relative;
+  padding: 0 1rem;
+}
+
+.flight-line {
+  height: 2px;
+  background-color: #0d6efd;
+  width: 100%;
+  position: relative;
+}
+
+.flight-line::before,
+.flight-line::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #0d6efd;
+  top: -4px;
+}
+
+.flight-line::before {
+  left: 0;
+}
+
+.flight-line::after {
+  right: 0;
+}
+
+.flight-duration {
+  font-weight: bold;
+  color: #0d6efd;
+}
+
+.flight-card {
+  transition: transform 0.3s ease;
+}
+
+.flight-card:hover {
+  transform: translateY(-5px);
+}
+
+.flight-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: rgba(13, 110, 253, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }

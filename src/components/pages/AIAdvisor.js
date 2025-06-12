@@ -318,7 +318,7 @@ const AIAdvisor = () => {
               </div>
             </div>
             
-            <div className="card mt-4">
+            {/* <div className="card mt-4">
               <div className="card-body">
                 <h5 className="card-title">How can the AI Travel Advisor help you?</h5>
                 <ul className="mb-0">
@@ -329,7 +329,7 @@ const AIAdvisor = () => {
                   <li>Find budget-friendly travel options</li>
                 </ul>
               </div>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>

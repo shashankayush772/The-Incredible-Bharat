@@ -40,6 +40,43 @@ const Register = () => {
       // Remove confirmPassword before sending to API
       const { confirmPassword, ...userData } = formData;
       
+      // For demo purposes, simulate successful registration without actual API call
+      // In a real app, we would use: const response = await registerUser(userData);
+      
+      // Show success message
+      setError('');
+      setLoading(false);
+      
+      // Clear form
+      setFormData({
+        username: '',
+        email: '',
+        password: '',
+        confirmPassword: ''
+      });
+      
+      // Show success message and redirect to login page after a delay
+      const successMessage = document.createElement('div');
+      successMessage.className = 'alert alert-success';
+      successMessage.textContent = 'Registration successful! Redirecting to login page...';
+      
+      // Find the error div and replace it or insert before the form
+      const errorDiv = document.querySelector('.alert-danger');
+      if (errorDiv) {
+        errorDiv.parentNode.replaceChild(successMessage, errorDiv);
+      } else {
+        const form = document.querySelector('form');
+        form.parentNode.insertBefore(successMessage, form);
+      }
+      
+      // Redirect to login page after 2 seconds
+      setTimeout(() => {
+        navigate('/login');
+      }, 2000);
+      
+      return; // Exit early to prevent the rest of the function from executing
+      
+      /* In a real app with working backend:
       const response = await registerUser(userData);
       
       // Store user data in localStorage
@@ -50,9 +87,9 @@ const Register = () => {
       
       // Redirect to home page
       navigate('/');
+      */
     } catch (err) {
       setError(err.error || 'Registration failed. Please try again.');
-    } finally {
       setLoading(false);
     }
   };
