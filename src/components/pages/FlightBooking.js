@@ -170,38 +170,38 @@ const FlightBooking = () => {
     return <div className="container mt-5 text-center"><div className="spinner-border" role="status"></div></div>;
   }
 
-  // Popular flight routes
+  // Popular flight routes in India
   const popularRoutes = [
     {
       id: 1,
-      from: 'New York',
-      to: 'London',
-      image: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
-      price: '$399',
-      duration: '7h 20m'
+      from: 'Delhi',
+      to: 'Mumbai',
+      image: 'https://images.unsplash.com/photo-1529253355930-ddbe423a2ac7?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+      price: '₹4,999',
+      duration: '2h 10m'
     },
     {
       id: 2,
-      from: 'Los Angeles',
-      to: 'Tokyo',
-      image: 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
-      price: '$799',
-      duration: '11h 45m'
+      from: 'Bangalore',
+      to: 'Goa',
+      image: 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+      price: '₹3,499',
+      duration: '1h 15m'
     },
     {
       id: 3,
-      from: 'Chicago',
-      to: 'Paris',
-      image: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
-      price: '$499',
-      duration: '8h 10m'
+      from: 'Chennai',
+      to: 'Kolkata',
+      image: 'https://images.unsplash.com/photo-1558431382-27e303142255?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+      price: '₹5,299',
+      duration: '2h 30m'
     },
     {
       id: 4,
-      from: 'Miami',
-      to: 'Cancun',
-      image: 'https://images.unsplash.com/photo-1552074284-5e84d87aee4d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
-      price: '$199',
+      from: 'Mumbai',
+      to: 'Jaipur',
+      image: 'https://images.unsplash.com/photo-1599661046289-e31897846e41?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+      price: '₹3,799',
       duration: '1h 45m'
     }
   ];
@@ -210,24 +210,24 @@ const FlightBooking = () => {
   const testimonials = [
     {
       id: 1,
-      name: 'Sarah Johnson',
-      avatar: 'https://randomuser.me/api/portraits/women/44.jpg',
+      name: 'Ananya Sharma',
+      avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
       rating: 5,
-      text: 'TravelEase made booking my international flight so simple! The interface is intuitive and I found a great deal in minutes. Will definitely use again for my next trip.'
+      text: 'The Incredible Bharat made booking my flight from Delhi to Mumbai so simple! The interface is intuitive and I found a great deal in minutes. Will definitely use again for my next trip.'
     },
     {
       id: 2,
-      name: 'Michael Chen',
-      avatar: 'https://randomuser.me/api/portraits/men/32.jpg',
+      name: 'Rahul Verma',
+      avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
       rating: 5,
-      text: 'I was able to book my entire family vacation through TravelEase. The flight options were extensive and the prices were better than other sites I checked.'
+      text: 'I was able to book my entire family vacation to Kerala through The Incredible Bharat. The flight options were extensive and the prices were better than other sites I checked.'
     },
     {
       id: 3,
-      name: 'Emily Rodriguez',
-      avatar: 'https://randomuser.me/api/portraits/women/68.jpg',
+      name: 'Priya Patel',
+      avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
       rating: 4,
-      text: 'The flight booking process was smooth and hassle-free. Customer service was also very responsive when I needed to make changes to my reservation.'
+      text: 'The domestic flight booking process was smooth and hassle-free. Customer service was also very responsive when I needed to make changes to my reservation for my trip to Varanasi.'
     }
   ];
 
@@ -238,8 +238,8 @@ const FlightBooking = () => {
         <div className="container">
           <div className="row">
             <div className="col-lg-6 flight-hero-content">
-              <h1 className="display-4 fw-bold mb-4">Find Your Perfect Flight</h1>
-              <p className="lead mb-4">Discover the best deals on flights to destinations worldwide. Book with confidence with our price match guarantee.</p>
+              <h1 className="display-4 fw-bold mb-4">Explore India by Air</h1>
+              <p className="lead mb-4">Discover the best deals on domestic flights to destinations across India. Book with confidence with our price match guarantee.</p>
               <div className="d-flex align-items-center mb-4">
                 <div className="me-4">
                   <i className="bi bi-check-circle-fill text-success me-2"></i>

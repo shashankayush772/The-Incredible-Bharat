@@ -6,16 +6,16 @@ const AIAdvisor = () => {
   const [messages, setMessages] = useState([
     {
       id: 1,
-      text: "👋 Hello! I'm your AI Travel Advisor powered by Gemini. I can help you plan your perfect trip by providing personalized recommendations for destinations, accommodations, and activities based on your preferences.\n\nSome ways I can assist you:\n• Find destinations that match your interests\n• Suggest the best time to visit specific locations\n• Recommend must-see attractions and hidden gems\n• Provide budget-friendly travel options\n• Offer tips for family travel, solo adventures, or romantic getaways\n\nWhat kind of destination are you interested in exploring?",
+      text: "👋 Namaste! I'm your India Travel Guide powered by Gemini. I can help you plan your perfect journey across India by providing personalized recommendations for destinations, accommodations, and activities based on your preferences.\n\nSome ways I can assist you:\n• Find Indian destinations that match your interests\n• Suggest the best time to visit different regions of India\n• Recommend must-see attractions and hidden gems across India\n• Provide budget-friendly travel options within India\n• Offer tips for exploring India's diverse cultures, cuisines, and landscapes\n• Guide you through India's festivals, traditions, and local customs\n\nWhich part of Incredible India are you interested in exploring?",
       sender: 'ai'
     }
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [followUpQuestions, setFollowUpQuestions] = useState([
-    "What's your budget for this trip?",
-    "How long are you planning to travel?",
-    "Are you interested in cultural experiences?"
+    "Are you interested in North or South India?",
+    "Do you prefer cultural sites, beaches, or mountains?",
+    "Have you visited any Indian destinations before?"
   ]);
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
@@ -111,43 +111,43 @@ const AIAdvisor = () => {
     let newQuestions = [];
     
     // Beach vacation related
-    if (lowerResponse.includes('beach') || lowerResponse.includes('ocean') || lowerResponse.includes('island')) {
-      newQuestions.push("What water activities do you enjoy?");
-      newQuestions.push("Do you prefer quiet beaches or lively beach towns?");
+    if (lowerResponse.includes('beach') || lowerResponse.includes('goa') || lowerResponse.includes('andaman')) {
+      newQuestions.push("Would you prefer Goa, Kerala, or Andaman & Nicobar Islands?");
+      newQuestions.push("Are you interested in water sports or just relaxing on the beach?");
     }
     
     // City/cultural related
-    if (lowerResponse.includes('city') || lowerResponse.includes('museum') || lowerResponse.includes('culture')) {
-      newQuestions.push("Are you interested in historical sites or modern attractions?");
-      newQuestions.push("Would you like recommendations for local cuisine to try?");
+    if (lowerResponse.includes('city') || lowerResponse.includes('temple') || lowerResponse.includes('culture')) {
+      newQuestions.push("Are you interested in North Indian or South Indian temples and architecture?");
+      newQuestions.push("Would you like recommendations for regional Indian cuisines to try?");
     }
     
     // Adventure related
-    if (lowerResponse.includes('adventure') || lowerResponse.includes('hiking') || lowerResponse.includes('outdoor')) {
-      newQuestions.push("What level of physical activity are you comfortable with?");
-      newQuestions.push("Do you prefer guided tours or exploring on your own?");
+    if (lowerResponse.includes('adventure') || lowerResponse.includes('trekking') || lowerResponse.includes('himalaya')) {
+      newQuestions.push("Are you interested in Himalayan treks or wildlife safaris in central India?");
+      newQuestions.push("Do you prefer guided tours with local Indian guides or exploring on your own?");
     }
     
     // Budget related
     if (lowerResponse.includes('budget') || lowerResponse.includes('affordable') || lowerQuery.includes('cheap')) {
-      newQuestions.push("What's your approximate budget for accommodations per night?");
-      newQuestions.push("Are you interested in money-saving travel tips?");
+      newQuestions.push("What's your approximate budget for accommodations per night in India?");
+      newQuestions.push("Are you interested in staying in traditional Indian homestays or guesthouses?");
     }
     
     // Family related
     if (lowerResponse.includes('family') || lowerResponse.includes('kids') || lowerResponse.includes('children')) {
-      newQuestions.push("What are the ages of the children traveling with you?");
-      newQuestions.push("Are you looking for kid-friendly activities specifically?");
+      newQuestions.push("Would you prefer hill stations like Shimla or beach destinations like Goa for your family?");
+      newQuestions.push("Are you interested in Indian wildlife sanctuaries that are kid-friendly?");
     }
     
     // If no specific context is detected or we need more questions
     if (newQuestions.length < 3) {
       const defaultQuestions = [
-        "When are you planning to travel?",
-        "How long will your trip be?",
-        "Do you have any dietary preferences or restrictions to consider?",
-        "Are you interested in local events or festivals?",
-        "Would you like recommendations for day trips from your destination?"
+        "When are you planning to visit India?",
+        "Are you interested in experiencing Indian festivals like Diwali or Holi?",
+        "Do you have any preferences for vegetarian or non-vegetarian Indian cuisine?",
+        "Would you like to explore ancient temples, historic forts, or natural landscapes in India?",
+        "Are you interested in experiencing India's classical arts like music or dance during your trip?"
       ];
       
       // Add default questions until we have at least 3
@@ -211,8 +211,8 @@ const AIAdvisor = () => {
                     <i className="bi bi-robot"></i>
                   </div>
                   <div>
-                    <h2 className="mb-0">AI Travel Advisor</h2>
-                    <p className="mb-0 small">Your personal travel planning assistant</p>
+                    <h2 className="mb-0">India Travel Guide</h2>
+                    <p className="mb-0 small">Your personal guide to exploring Incredible India</p>
                   </div>
                 </div>
               </div>

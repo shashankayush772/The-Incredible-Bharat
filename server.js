@@ -170,43 +170,67 @@ app.get('/api/hotels/list', (req, res) => {
   const hotels = [
     {
       id: 1,
-      name: 'Grand Plaza Hotel',
-      location: 'New York',
-      price: 250,
-      rating: 4.5,
+      name: 'Taj Palace',
+      location: 'New Delhi',
+      price: 12500,
+      rating: 4.8,
       image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60'
     },
     {
       id: 2,
-      name: 'Sunset Beach Resort',
-      location: 'Miami',
-      price: 320,
-      rating: 4.8,
-      image: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60'
+      name: 'Leela Palace',
+      location: 'Udaipur',
+      price: 18000,
+      rating: 4.9,
+      image: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60'
     },
     {
       id: 3,
-      name: 'Mountain View Lodge',
-      location: 'Denver',
-      price: 180,
-      rating: 4.2,
+      name: 'Wildflower Hall',
+      location: 'Shimla',
+      price: 15000,
+      rating: 4.7,
       image: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60'
     },
     {
       id: 4,
-      name: 'City Lights Inn',
-      location: 'Chicago',
-      price: 210,
-      rating: 4.0,
-      image: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60'
+      name: 'Taj Mahal Palace',
+      location: 'Mumbai',
+      price: 16500,
+      rating: 4.8,
+      image: 'https://images.unsplash.com/photo-1596386461350-326ccb383e9f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60'
     },
     {
       id: 5,
-      name: 'Oceanfront Suites',
-      location: 'San Diego',
-      price: 280,
+      name: 'Kumarakom Lake Resort',
+      location: 'Kerala',
+      price: 14000,
       rating: 4.6,
+      image: 'https://images.unsplash.com/photo-1580977276076-ae4b8c219b8e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60'
+    },
+    {
+      id: 6,
+      name: 'Oberoi Amarvilas',
+      location: 'Agra',
+      price: 19500,
+      rating: 4.9,
       image: 'https://images.unsplash.com/photo-1564501049412-61c2a3083791?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60'
+    },
+    {
+      id: 7,
+      name: 'Rambagh Palace',
+      location: 'Jaipur',
+      price: 17500,
+      rating: 4.8,
+      image: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60'
+    },
+    {
+      id: 8,
+      name: 'Taj Falaknuma Palace',
+      location: 'Hyderabad',
+      price: 18500,
+      rating: 4.7,
+      image: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=60'
     }
   ];
   
@@ -216,14 +240,18 @@ app.get('/api/hotels/list', (req, res) => {
 // Sample data for flights
 app.get('/api/flights/destinations', (req, res) => {
   const destinations = [
-    { id: 1, city: 'New York', country: 'USA', code: 'NYC' },
-    { id: 2, city: 'London', country: 'UK', code: 'LHR' },
-    { id: 3, city: 'Paris', country: 'France', code: 'CDG' },
-    { id: 4, city: 'Tokyo', country: 'Japan', code: 'HND' },
-    { id: 5, city: 'Sydney', country: 'Australia', code: 'SYD' },
-    { id: 6, city: 'Dubai', country: 'UAE', code: 'DXB' },
-    { id: 7, city: 'Rome', country: 'Italy', code: 'FCO' },
-    { id: 8, city: 'Singapore', country: 'Singapore', code: 'SIN' }
+    { id: 1, city: 'Delhi', country: 'India', code: 'DEL' },
+    { id: 2, city: 'Mumbai', country: 'India', code: 'BOM' },
+    { id: 3, city: 'Bangalore', country: 'India', code: 'BLR' },
+    { id: 4, city: 'Chennai', country: 'India', code: 'MAA' },
+    { id: 5, city: 'Kolkata', country: 'India', code: 'CCU' },
+    { id: 6, city: 'Hyderabad', country: 'India', code: 'HYD' },
+    { id: 7, city: 'Jaipur', country: 'India', code: 'JAI' },
+    { id: 8, city: 'Goa', country: 'India', code: 'GOI' },
+    { id: 9, city: 'Kochi', country: 'India', code: 'COK' },
+    { id: 10, city: 'Varanasi', country: 'India', code: 'VNS' },
+    { id: 11, city: 'Amritsar', country: 'India', code: 'ATQ' },
+    { id: 12, city: 'Ahmedabad', country: 'India', code: 'AMD' }
   ];
   
   res.json(destinations);

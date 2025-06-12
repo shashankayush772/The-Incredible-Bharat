@@ -3,43 +3,43 @@ import { Link } from 'react-router-dom';
 import './Home.css';
 
 const Home = () => {
-  // Featured destinations
+  // Featured destinations in India
   const featuredDestinations = [
     {
       id: 1,
-      name: 'Paris',
-      description: 'The City of Light awaits with its iconic landmarks and romantic atmosphere.',
-      image: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
-      price: 'From $599',
+      name: 'Jaipur',
+      description: 'The Pink City with magnificent palaces, vibrant bazaars, and rich Rajasthani culture.',
+      image: 'https://images.unsplash.com/photo-1599661046289-e31897846e41?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+      price: 'From ₹4,999',
       rating: 4.8,
       tag: 'Popular'
     },
     {
       id: 2,
-      name: 'Santorini',
-      description: 'Experience the breathtaking views of white buildings and blue domes overlooking the Aegean Sea.',
-      image: 'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
-      price: 'From $749',
+      name: 'Goa',
+      description: 'Beautiful beaches, vibrant nightlife, and Portuguese-influenced architecture in India\'s favorite coastal paradise.',
+      image: 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+      price: 'From ₹5,499',
       rating: 4.9,
       tag: 'Trending'
     },
     {
       id: 3,
-      name: 'New York',
-      description: 'The city that never sleeps offers endless entertainment and iconic sights.',
-      image: 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
-      price: 'From $499',
+      name: 'Varanasi',
+      description: 'One of the world\'s oldest living cities with sacred ghats along the holy Ganges River.',
+      image: 'https://images.unsplash.com/photo-1561361058-c24cecae35ca?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+      price: 'From ₹3,999',
       rating: 4.7,
-      tag: 'Best Deal'
+      tag: 'Spiritual'
     },
     {
       id: 4,
-      name: 'Kyoto',
-      description: 'Immerse yourself in Japanese culture with ancient temples, traditional gardens and geisha districts.',
-      image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
-      price: 'From $899',
+      name: 'Kerala',
+      description: 'God\'s Own Country with serene backwaters, lush greenery, and Ayurvedic traditions.',
+      image: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
+      price: 'From ₹6,999',
       rating: 4.9,
-      tag: 'Cultural'
+      tag: 'Nature'
     }
   ];
 
@@ -51,21 +51,21 @@ const Home = () => {
         <div className="container h-100">
           <div className="row h-100 align-items-center">
             <div className="col-md-8 text-white hero-content">
-              <h1 className="display-3 fw-bold mb-4">Explore the World with Ease</h1>
-              <p className="lead fs-4 mb-4">Your journey begins here. Discover new destinations, create unforgettable memories, and travel with confidence.</p>
+              <h1 className="display-3 fw-bold mb-4">Discover The Incredible Bharat</h1>
+              <p className="lead fs-4 mb-4">Your journey through India begins here. Explore ancient temples, majestic palaces, serene beaches, and vibrant cultures.</p>
               <div className="mt-4 d-flex gap-3">
                 <Link to="/flights" className="btn btn-primary btn-lg">
-                  <i className="bi bi-airplane me-2"></i>Book Flights
+                  <i className="bi bi-airplane me-2"></i>Book Domestic Flights
                 </Link>
                 <Link to="/hotels" className="btn btn-outline-light btn-lg">
-                  <i className="bi bi-building me-2"></i>Find Hotels
+                  <i className="bi bi-building me-2"></i>Find Indian Hotels
                 </Link>
               </div>
               <div className="mt-4 d-flex align-items-center">
                 <span className="badge bg-light text-dark p-2 me-2">
                   <i className="bi bi-shield-check text-success"></i>
                 </span>
-                <span className="text-light">Trusted by over 10,000 travelers worldwide</span>
+                <span className="text-light">Trusted by over 50,000 Indian travelers</span>
               </div>
             </div>
           </div>
@@ -77,9 +77,9 @@ const Home = () => {
         <div className="container">
           <div className="text-center mb-5">
             <span className="badge bg-primary px-3 py-2 mb-2">Our Services</span>
-            <h2 className="display-5 fw-bold mb-3">How We Make Travel Simple</h2>
+            <h2 className="display-5 fw-bold mb-3">Experience India with Ease</h2>
             <p className="lead text-muted mx-auto" style={{ maxWidth: '700px' }}>
-              We provide comprehensive travel solutions to make your journey seamless from start to finish
+              We provide comprehensive travel solutions to make your journey through India seamless from start to finish
             </p>
           </div>
           <div className="row g-4">
@@ -91,8 +91,8 @@ const Home = () => {
                       <i className="bi bi-airplane"></i>
                     </div>
                   </div>
-                  <h3 className="card-title mb-3">Flight Booking</h3>
-                  <p className="card-text text-muted mb-4">Find and book the best flights to your dream destinations at competitive prices with no hidden fees.</p>
+                  <h3 className="card-title mb-3">Domestic Flights</h3>
+                  <p className="card-text text-muted mb-4">Find and book the best flights to destinations across India at competitive prices with no hidden fees.</p>
                   <div className="features mb-4">
                     <div className="feature-item">
                       <i className="bi bi-check-circle-fill text-success me-2"></i>
@@ -119,8 +119,8 @@ const Home = () => {
                       <i className="bi bi-building"></i>
                     </div>
                   </div>
-                  <h3 className="card-title mb-3">Hotel Booking</h3>
-                  <p className="card-text text-muted mb-4">Discover comfortable accommodations that fit your budget and preferences in any destination.</p>
+                  <h3 className="card-title mb-3">Indian Hotels</h3>
+                  <p className="card-text text-muted mb-4">Discover comfortable accommodations from luxury palaces to boutique homestays across India.</p>
                   <div className="features mb-4">
                     <div className="feature-item">
                       <i className="bi bi-check-circle-fill text-success me-2"></i>
@@ -147,8 +147,8 @@ const Home = () => {
                       <i className="bi bi-robot"></i>
                     </div>
                   </div>
-                  <h3 className="card-title mb-3">AI Travel Advisor</h3>
-                  <p className="card-text text-muted mb-4">Get personalized travel recommendations from our AI-powered assistant based on your preferences.</p>
+                  <h3 className="card-title mb-3">India Travel Guide</h3>
+                  <p className="card-text text-muted mb-4">Get personalized recommendations for exploring India's diverse regions from our AI-powered assistant.</p>
                   <div className="features mb-4">
                     <div className="feature-item">
                       <i className="bi bi-check-circle-fill text-success me-2"></i>
@@ -175,8 +175,8 @@ const Home = () => {
       <section className="destinations-section py-5">
         <div className="container">
           <div className="text-center mb-5">
-            <h2 className="display-5 fw-bold mb-3">Featured Destinations</h2>
-            <p className="lead text-muted">Discover our handpicked selection of the world's most amazing places</p>
+            <h2 className="display-5 fw-bold mb-3">Featured Indian Destinations</h2>
+            <p className="lead text-muted">Discover our handpicked selection of India's most amazing places</p>
           </div>
           <div className="row g-4">
             {featuredDestinations.map(destination => (
@@ -216,12 +216,12 @@ const Home = () => {
         <div className="container position-relative">
           <div className="row justify-content-center">
             <div className="col-md-10 col-lg-8 text-center">
-              <h2 className="display-4 fw-bold mb-4">Ready for Your Next Adventure?</h2>
+              <h2 className="display-4 fw-bold mb-4">Ready to Explore India?</h2>
               <p className="lead mb-4">Join thousands of happy travelers. Sign up today and receive:</p>
               <div className="cta-features d-flex justify-content-center flex-wrap mb-4">
                 <div className="cta-feature-item mx-3 mb-3">
                   <i className="bi bi-gift text-primary me-2"></i>
-                  <span>$50 travel credit</span>
+                  <span>₹500 travel credit</span>
                 </div>
                 <div className="cta-feature-item mx-3 mb-3">
                   <i className="bi bi-percent text-primary me-2"></i>

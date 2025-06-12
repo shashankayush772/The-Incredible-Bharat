@@ -126,8 +126,34 @@ const HotelBooking = () => {
 
   return (
     <div className="hotel-booking-container">
+      {/* Hero Section */}
+      <section className="hotel-hero">
+        <div className="container">
+          <div className="row">
+            <div className="col-lg-6 hotel-hero-content">
+              <h1 className="display-4 fw-bold mb-4">Experience Incredible Indian Hospitality</h1>
+              <p className="lead mb-4">From luxury palaces to serene retreats, discover the perfect accommodation for your journey through India.</p>
+              <div className="d-flex align-items-center mb-4">
+                <div className="me-4">
+                  <i className="bi bi-check-circle-fill text-success me-2"></i>
+                  <span>Best price guarantee</span>
+                </div>
+                <div className="me-4">
+                  <i className="bi bi-check-circle-fill text-success me-2"></i>
+                  <span>Free cancellation</span>
+                </div>
+                <div>
+                  <i className="bi bi-check-circle-fill text-success me-2"></i>
+                  <span>24/7 support</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
       <div className="container py-5">
-        <h1 className="text-center mb-5">Book Your Hotel</h1>
+        <h1 className="text-center mb-5">Book Your Stay in India</h1>
         
         {error && (
           <div className="alert alert-danger" role="alert">
@@ -157,7 +183,7 @@ const HotelBooking = () => {
                       <div className="card-body">
                         <div className="d-flex justify-content-between align-items-start mb-2">
                           <h5 className="card-title">{hotel.name}</h5>
-                          <span className="badge bg-primary">${hotel.price}/night</span>
+                          <span className="badge bg-primary">₹{hotel.price}/night</span>
                         </div>
                         <p className="card-text"><i className="bi bi-geo-alt"></i> {hotel.location}</p>
                         <div className="d-flex justify-content-between align-items-center">
@@ -218,7 +244,7 @@ const HotelBooking = () => {
                             <span className="me-3">
                               <i className="bi bi-star-fill text-warning"></i> {selectedHotel.rating}
                             </span>
-                            <span className="badge bg-primary">${selectedHotel.price}/night</span>
+                            <span className="badge bg-primary">₹{selectedHotel.price}/night</span>
                           </div>
                         </div>
                       </div>

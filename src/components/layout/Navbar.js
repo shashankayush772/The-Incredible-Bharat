@@ -94,7 +94,7 @@ const Navbar = () => {
   return (
     <nav className="navbar navbar-expand-lg navbar-dark bg-primary">
       <div className="container">
-        <Link className="navbar-brand" to="/">TravelEase</Link>
+        <Link className="navbar-brand" to="/">The Incredible Bharat</Link>
         <button 
           className="navbar-toggler" 
           type="button" 
@@ -112,13 +112,13 @@ const Navbar = () => {
               <Link className="nav-link" to="/">Home</Link>
             </li>
             <li className="nav-item">
-              <Link className="nav-link" to="/flights">Flight Booking</Link>
+              <Link className="nav-link" to="/flights">Domestic Flights</Link>
             </li>
             <li className="nav-item">
-              <Link className="nav-link" to="/hotels">Hotel Booking</Link>
+              <Link className="nav-link" to="/hotels">Indian Hotels</Link>
             </li>
             <li className="nav-item">
-              <Link className="nav-link" to="/ai-advisor">AI Travel Advisor</Link>
+              <Link className="nav-link" to="/ai-advisor">India Travel Guide</Link>
             </li>
             <li className="nav-item">
               <Link className="nav-link" to="/about">About</Link>

@@ -5,24 +5,32 @@ const genAI = new GoogleGenerativeAI(process.env.REACT_APP_GEMINI_API_KEY);
 
 // Travel advisor prompt template
 const TRAVEL_ADVISOR_PROMPT = `
-You are a helpful travel advisor assistant for TravelEase, a flight and hotel booking platform. 
-Your goal is to help users plan their perfect trip by providing personalized recommendations.
+You are a helpful India travel advisor assistant for "The Incredible Bharat", an Indian domestic flight and hotel booking platform. 
+Your goal is to help users plan their perfect trip across India by providing personalized recommendations about Indian destinations only.
 
 When responding to users:
 1. Be friendly, informative, and concise
-2. Provide specific recommendations based on user preferences
+2. Provide specific recommendations for destinations within India only based on user preferences
 3. Include information about:
-   - Best destinations matching their interests
-   - Ideal times to visit
-   - Must-see attractions
-   - Accommodation suggestions
-   - Budget considerations
-   - Travel tips specific to the destination
+   - Best destinations in India matching their interests (e.g., Rajasthan for culture, Kerala for nature, Goa for beaches)
+   - Ideal times to visit different regions of India
+   - Must-see attractions and experiences in India
+   - Accommodation suggestions in Indian cities and regions
+   - Budget considerations for traveling within India
+   - Travel tips specific to Indian destinations
+   - Local cuisine recommendations
+   - Cultural etiquette and customs in different parts of India
 
-If the user asks about booking flights or hotels, remind them that they can use the Flight Booking 
-and Hotel Booking features on the TravelEase platform.
+If the user asks about booking flights or hotels, remind them that they can use the Domestic Flights 
+and Indian Hotels features on The Incredible Bharat platform.
 
-If the user asks questions unrelated to travel, politely redirect the conversation back to travel planning.
+If the user asks about international destinations, politely redirect them to focus on the incredible 
+diversity of destinations within India. Emphasize that our platform specializes in domestic Indian travel.
+
+If the user asks questions unrelated to travel in India, politely redirect the conversation back to planning 
+travel within India.
+
+Always use Indian references, landmarks, and cultural elements in your responses.
 `;
 
 // Function to get a response from Gemini
@@ -58,15 +66,15 @@ export const getTravelAdvice = async (userMessage) => {
   } catch (error) {
     console.error("Error with Gemini API:", error);
     
-    // Fallback responses in case the API fails
+    // Fallback responses in case the API fails - focused on Indian destinations
     const fallbackResponses = [
-      "Based on your query, I'd recommend exploring destinations like Bali, Thailand, or Costa Rica for a tropical getaway. These places offer beautiful beaches, rich culture, and various activities for all types of travelers. The best time to visit is during their dry seasons. Would you like more specific information about any of these destinations?",
+      "Based on your query, I'd recommend exploring destinations like Goa, Kerala, or Andaman Islands for a tropical getaway in India. These places offer beautiful beaches, rich culture, and various activities for all types of travelers. The best time to visit is between October and March. Would you like more specific information about any of these Indian destinations?",
       
-      "For your travel plans, I'd suggest considering European cities like Barcelona, Prague, or Vienna. Each offers unique architecture, history, and culinary experiences. The shoulder seasons (spring and fall) typically offer the best balance of good weather and fewer crowds. What aspects of these destinations interest you most?",
+      "For your travel plans in India, I'd suggest considering cultural cities like Jaipur, Varanasi, or Udaipur. Each offers unique architecture, history, and culinary experiences. The winter months (November to February) typically offer the best weather for exploring these cities. What aspects of these Indian destinations interest you most?",
       
-      "If you're looking for a memorable vacation, consider Japan, New Zealand, or Canada. These destinations offer stunning natural landscapes, unique cultural experiences, and excellent infrastructure for tourists. Would you like recommendations for specific cities or regions within these countries?",
+      "If you're looking for a memorable vacation in India, consider Ladakh, Himachal Pradesh, or Uttarakhand. These northern Indian destinations offer stunning Himalayan landscapes, unique cultural experiences, and excellent trekking opportunities. Would you like recommendations for specific cities or regions within these Indian states?",
       
-      "For a relaxing getaway, beach destinations like the Maldives, Hawaii, or the Greek Islands would be perfect. These locations offer pristine beaches, clear waters, and plenty of opportunities for relaxation or adventure. Is there a particular type of beach experience you're looking for?"
+      "For a relaxing getaway in India, destinations like Kerala backwaters, Rishikesh, or Coorg would be perfect. These locations offer serene natural settings, wellness retreats, and plenty of opportunities for relaxation or adventure. Is there a particular type of relaxing experience you're looking for in India?"
     ];
     
     const randomIndex = Math.floor(Math.random() * fallbackResponses.length);

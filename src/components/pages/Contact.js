@@ -144,7 +144,7 @@ const Contact = () => {
                   <i className="bi bi-geo-alt"></i>
                 </div>
                 <h3>Our Location</h3>
-                <p>123 Travel Street<br />New York, NY 10001<br />United States</p>
+                <p>42 Tourism Avenue<br />New Delhi, 110001<br />India</p>
               </div>
             </div>
           </div>
@@ -156,7 +156,7 @@ const Contact = () => {
                   <i className="bi bi-envelope"></i>
                 </div>
                 <h3>Email Us</h3>
-                <p>info@travelease.com<br />support@travelease.com</p>
+                <p>info@incrediblebharat.com<br />support@incrediblebharat.com</p>
               </div>
             </div>
           </div>
@@ -168,7 +168,7 @@ const Contact = () => {
                   <i className="bi bi-telephone"></i>
                 </div>
                 <h3>Call Us</h3>
-                <p>+1 (555) 123-4567<br />Mon-Fri, 9am-5pm EST</p>
+                <p>+91 8264341412<br />Mon-Sat, 9am-6pm IST</p>
               </div>
             </div>
           </div>
@@ -179,9 +179,17 @@ const Contact = () => {
             <div className="card">
               <div className="card-body p-0">
                 <div className="map-container">
-                  {/* Placeholder for a map - in a real app, you would use Google Maps or similar */}
-                  <div className="map-placeholder">
-                    <span>Map Location</span>
+                  {/* India map image */}
+                  <img 
+                    src="https://images.unsplash.com/photo-1625153979079-659514a98de5?q=80&w=2019&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+                    alt="Map of India" 
+                    className="img-fluid india-map"
+                  />
+                  <div className="map-overlay">
+                    <div className="map-marker">
+                      <i className="bi bi-geo-alt-fill"></i>
+                      <span className="marker-pulse"></span>
+                    </div>
                   </div>
                 </div>
               </div>
