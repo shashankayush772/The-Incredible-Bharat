@@ -1,0 +1,35 @@
+.flight-booking-container {
+  background-color: #f8f9fa;
+  min-height: 80vh;
+}
+
+.card {
+  border-radius: 10px;
+  border: none;
+}
+
+.feature-icon {
+  font-size: 2.5rem;
+  color: #0d6efd;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.btn-primary {
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+}
+
+.flight-info .card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.flight-info .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
