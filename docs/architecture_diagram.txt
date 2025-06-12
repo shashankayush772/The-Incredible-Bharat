@@ -1,0 +1,157 @@
+The Incredible Bharat - Application Architecture
+==============================================
+
++---------------------------------------+
+|            User's Browser             |
++---------------------------------------+
+                   |
+                   | HTTP Requests/Responses
+                   |
++---------------------------------------+
+|           React Frontend              |
+| (http://localhost:3000)               |
++---------------------------------------+
+      |                  |
+      | API Requests     | AI Requests
+      |                  |
++----------------+  +------------------+
+| Express Backend|  | Google Gemini AI |
+| (Port 5000)    |  | API              |
++----------------+  +------------------+
+      |
+      | Database Operations
+      |
++----------------+
+| SQLite Database|
+| (database.sqlite) |
++----------------+
+
+Frontend Components:
+===================
+- App.js (Main component with routing)
+  |
+  +-- Layout Components
+  |   |
+  |   +-- Navbar (Navigation bar)
+  |   |
+  |   +-- Footer (Page footer)
+  |
+  +-- Page Components
+      |
+      +-- Home (Landing page)
+      |
+      +-- FlightBooking (Flight search and booking)
+      |
+      +-- HotelBooking (Hotel search and booking)
+      |
+      +-- AIAdvisor (AI-powered travel recommendations)
+      |
+      +-- About (About the platform)
+      |
+      +-- Contact (Contact form)
+      |
+      +-- Login (User login)
+      |
+      +-- Register (User registration)
+
+Backend API Endpoints:
+=====================
+- Authentication
+  |
+  +-- POST /api/register (Create new user)
+  |
+  +-- POST /api/login (Authenticate user)
+
+- Flight Bookings
+  |
+  +-- POST /api/flights/book (Create flight booking)
+  |
+  +-- GET /api/flights/user/:userId (Get user's bookings)
+  |
+  +-- GET /api/flights/destinations (Get destinations)
+
+- Hotel Bookings
+  |
+  +-- POST /api/hotels/book (Create hotel booking)
+  |
+  +-- GET /api/hotels/user/:userId (Get user's bookings)
+  |
+  +-- GET /api/hotels/list (Get available hotels)
+
+- Contact
+  |
+  +-- POST /api/contact (Submit contact form)
+
+Database Schema:
+===============
+- users
+  |
+  +-- id (Primary Key)
+  |
+  +-- username (Unique)
+  |
+  +-- password
+  |
+  +-- email (Unique)
+  |
+  +-- created_at
+
+- flight_bookings
+  |
+  +-- id (Primary Key)
+  |
+  +-- user_id (Foreign Key -> users.id)
+  |
+  +-- from_location
+  |
+  +-- to_location
+  |
+  +-- departure_date
+  |
+  +-- return_date
+  |
+  +-- passengers
+  |
+  +-- created_at
+
+- hotel_bookings
+  |
+  +-- id (Primary Key)
+  |
+  +-- user_id (Foreign Key -> users.id)
+  |
+  +-- hotel_name
+  |
+  +-- location
+  |
+  +-- check_in_date
+  |
+  +-- check_out_date
+  |
+  +-- guests
+  |
+  +-- created_at
+
+- contact_messages
+  |
+  +-- id (Primary Key)
+  |
+  +-- name
+  |
+  +-- email
+  |
+  +-- message
+  |
+  +-- created_at
+
+Data Flow Example (Booking a Flight):
+====================================
+1. User fills out flight booking form in React component
+2. Form data is validated in the frontend
+3. Frontend calls API service function bookFlight()
+4. Axios sends POST request to /api/flights/book
+5. Express backend receives the request
+6. Backend validates the data
+7. Backend inserts booking into SQLite database
+8. Backend sends success response to frontend
+9. Frontend shows confirmation to user
