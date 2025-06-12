@@ -1,0 +1,3 @@
+@echo off
+echo Starting the backend server...
+node server.js

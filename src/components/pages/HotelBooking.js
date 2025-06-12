@@ -54,9 +54,34 @@ const HotelBooking = () => {
     document.getElementById('booking-form').scrollIntoView({ behavior: 'smooth' });
   };
 
+  const handleClearSelection = () => {
+    setSelectedHotel(null);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     
+    // For demo purposes, simulate successful booking without checking login
+    setBookingSuccess(true);
+    
+    // Reset form after successful booking
+    setFormData({
+      hotel_name: '',
+      location: '',
+      check_in_date: '',
+      check_out_date: '',
+      guests: 1
+    });
+    
+    setSelectedHotel(null);
+    
+    // Hide success message after 5 seconds
+    setTimeout(() => {
+      setBookingSuccess(false);
+    }, 5000);
+    
+    // In a real app, we would check login and make API call:
+    /*
     // Check if user is logged in
     const user = JSON.parse(localStorage.getItem('user'));
     if (!user) {
@@ -92,6 +117,7 @@ const HotelBooking = () => {
     } catch (err) {
       setError('Failed to book hotel. Please try again.');
     }
+    */
   };
 
   if (loading) {
@@ -122,24 +148,32 @@ const HotelBooking = () => {
             <div className="row g-4">
               {hotels.map(hotel => (
                 <div key={hotel.id} className="col-md-6 col-lg-4">
-                  <div className={`card hotel-card h-100 ${selectedHotel?.id === hotel.id ? 'selected' : ''}`}>
-                    <img src={hotel.image} className="card-img-top" alt={hotel.name} />
-                    <div className="card-body">
-                      <div className="d-flex justify-content-between align-items-start mb-2">
-                        <h5 className="card-title">{hotel.name}</h5>
-                        <span className="badge bg-primary">${hotel.price}/night</span>
-                      </div>
-                      <p className="card-text"><i className="bi bi-geo-alt"></i> {hotel.location}</p>
-                      <div className="d-flex justify-content-between align-items-center">
-                        <div className="hotel-rating">
-                          <i className="bi bi-star-fill"></i> {hotel.rating}
+                  <div 
+                    className={`card hotel-card h-100 ${selectedHotel?.id === hotel.id ? 'selected' : ''}`}
+                    onClick={() => handleHotelSelect(hotel)}
+                  >
+                    <div className="hotel-card-clickable">
+                      <img src={hotel.image} className="card-img-top" alt={hotel.name} />
+                      <div className="card-body">
+                        <div className="d-flex justify-content-between align-items-start mb-2">
+                          <h5 className="card-title">{hotel.name}</h5>
+                          <span className="badge bg-primary">${hotel.price}/night</span>
                         </div>
-                        <button 
-                          className="btn btn-outline-primary"
-                          onClick={() => handleHotelSelect(hotel)}
-                        >
-                          Select
-                        </button>
+                        <p className="card-text"><i className="bi bi-geo-alt"></i> {hotel.location}</p>
+                        <div className="d-flex justify-content-between align-items-center">
+                          <div className="hotel-rating">
+                            <i className="bi bi-star-fill"></i> {hotel.rating}
+                          </div>
+                          <button 
+                            className="btn btn-outline-primary"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleHotelSelect(hotel);
+                            }}
+                          >
+                            Select
+                          </button>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -152,13 +186,45 @@ const HotelBooking = () => {
         {/* Booking Form */}
         <div id="booking-form" className="card shadow-lg mb-5">
           <div className="card-body p-4">
-            <h3 className="card-title mb-4">
-              {selectedHotel ? `Book ${selectedHotel.name}` : 'Book Your Stay'}
-            </h3>
+            <div className="d-flex justify-content-between align-items-center mb-4">
+              <h3 className="card-title mb-0">
+                {selectedHotel ? `Book ${selectedHotel.name}` : 'Book Your Stay'}
+              </h3>
+              {selectedHotel && (
+                <button 
+                  className="btn btn-sm btn-outline-secondary"
+                  onClick={handleClearSelection}
+                >
+                  Change Hotel
+                </button>
+              )}
+            </div>
             
             <form onSubmit={handleSubmit}>
               <div className="row g-3">
-                {!selectedHotel && (
+                {selectedHotel ? (
+                  <div className="col-12 mb-3">
+                    <div className="selected-hotel-info p-3 bg-light rounded">
+                      <div className="d-flex align-items-center">
+                        <img 
+                          src={selectedHotel.image} 
+                          alt={selectedHotel.name} 
+                          className="selected-hotel-img me-3"
+                        />
+                        <div>
+                          <h5 className="mb-1">{selectedHotel.name}</h5>
+                          <p className="mb-1"><i className="bi bi-geo-alt"></i> {selectedHotel.location}</p>
+                          <div className="d-flex align-items-center">
+                            <span className="me-3">
+                              <i className="bi bi-star-fill text-warning"></i> {selectedHotel.rating}
+                            </span>
+                            <span className="badge bg-primary">${selectedHotel.price}/night</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
                   <>
                     <div className="col-md-6">
                       <label htmlFor="hotel_name" className="form-label">Hotel Name</label>
@@ -170,6 +236,7 @@ const HotelBooking = () => {
                         value={formData.hotel_name}
                         onChange={handleChange}
                         required
+                        placeholder="Enter hotel name"
                       />
                     </div>
                     
@@ -183,6 +250,7 @@ const HotelBooking = () => {
                         value={formData.location}
                         onChange={handleChange}
                         required
+                        placeholder="Enter location"
                       />
                     </div>
                   </>

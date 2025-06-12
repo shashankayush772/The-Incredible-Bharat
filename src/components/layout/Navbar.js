@@ -3,13 +3,21 @@ import { Link, useNavigate } from 'react-router-dom';
 import './Navbar.css';
 
 const Navbar = () => {
-  const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem('user'));
+  // For demo purposes, always show as logged in
+  const [isLoggedIn, setIsLoggedIn] = useState(true);
   const navigate = useNavigate();
 
   const handleLogout = () => {
-    localStorage.removeItem('user');
+    // For demo purposes, just toggle the state
     setIsLoggedIn(false);
-    navigate('/login');
+    setTimeout(() => {
+      setIsLoggedIn(true);
+    }, 2000);
+    
+    // In a real app, we would do:
+    // localStorage.removeItem('user');
+    // setIsLoggedIn(false);
+    // navigate('/login');
   };
 
   return (
