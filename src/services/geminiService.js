@@ -37,7 +37,7 @@ Always use Indian references, landmarks, and cultural elements in your responses
 export const getTravelAdvice = async (userMessage) => {
   try {
     // For text-only input, use the gemini-pro model
-    const model = genAI.getGenerativeModel({ model: "gemini-pro" });
+    const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
     
     // Start a chat session
     const chat = model.startChat({

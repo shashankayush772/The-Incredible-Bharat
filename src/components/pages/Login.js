@@ -53,6 +53,9 @@ const Login = () => {
         username: mockResponse.username
       }));
       
+      // Dispatch custom event to notify Navbar
+      window.dispatchEvent(new Event('loginStatusChanged'));
+      
       // Show success message
       const successMessage = document.createElement('div');
       successMessage.className = 'alert alert-success';

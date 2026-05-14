@@ -22,5 +22,5 @@ process.on('SIGINT', () => {
 
 console.log('Both servers are running...');
 console.log('Backend: http://localhost:5001');
-console.log('Frontend: http://localhost:5000');
+console.log('Frontend: http://localhost:3000');
 console.log('Press Ctrl+C to stop both servers.');

@@ -1,70 +1,108 @@
-# Getting Started with Create React App
+# The Incredible Bharat 🇮🇳
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full-stack travel booking web application for exploring India — featuring domestic flight booking, Indian hotel reservations, and an AI-powered India Travel Guide built with Google Gemini.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **Domestic Flight Booking** — Search and book flights between major Indian cities
+- **Indian Hotel Reservations** — Browse and book hotels across India with real-time listings
+- **AI Travel Guide** — Get personalized travel recommendations powered by Google Gemini AI
+- **User Authentication** — Register and login functionality with session management
+- **Contact Form** — Reach out with queries or feedback
+- **Responsive Design** — Works seamlessly on desktop and mobile devices
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+| Layer | Technology |
+|-------|-----------|
+| Frontend | React 19, React Router v7, Bootstrap 5 |
+| Backend | Node.js, Express 5 |
+| Database | SQLite3 |
+| AI | Google Gemini API (`@google/generative-ai`) |
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Prerequisites
 
-### `npm test`
+- **Node.js** v18 or higher
+- **npm** v9 or higher
+- A **Google Gemini API key** ([Get one here](https://aistudio.google.com/apikey))
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Setup & Installation
 
-### `npm run build`
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/<your-username>/koron.git
+   cd koron
+   ```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+3. **Configure environment variables**
+   ```bash
+   cp .env.example .env
+   ```
+   Open `.env` and add your Gemini API key:
+   ```
+   REACT_APP_GEMINI_API_KEY=your_actual_api_key
+   ```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+4. **Run the application**
+   ```bash
+   # Start both frontend and backend together
+   npm run dev
 
-### `npm run eject`
+   # Or start them separately:
+   npm run server    # Backend on http://localhost:5001
+   npm start         # Frontend on http://localhost:3000
+   ```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+5. **Open in browser**
+   - Frontend: [http://localhost:3000](http://localhost:3000)
+   - Backend API: [http://localhost:5001](http://localhost:5001)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Project Structure
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```
+koron/
+├── public/              # Static assets & HTML template
+├── src/
+│   ├── components/
+│   │   ├── layout/      # Navbar, Footer
+│   │   └── pages/       # Home, FlightBooking, HotelBooking,
+│   │                      AIAdvisor, About, Contact, Login, Register
+│   ├── services/
+│   │   ├── api.js       # Backend API service layer
+│   │   └── geminiService.js  # Gemini AI integration
+│   ├── App.js           # Root component with routing
+│   └── index.js         # React entry point
+├── server.js            # Express backend server
+├── start-app.js         # Dev launcher (runs both servers)
+├── database.sqlite      # SQLite database (auto-created)
+└── .env                 # Environment variables (not in repo)
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## API Endpoints
 
-## Learn More
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/register` | Register a new user |
+| POST | `/api/login` | Authenticate user |
+| POST | `/api/flights/book` | Book a flight |
+| GET | `/api/flights/destinations` | Get available destinations |
+| GET | `/api/flights/user/:userId` | Get user's flight bookings |
+| POST | `/api/hotels/book` | Book a hotel |
+| GET | `/api/hotels/list` | Get available hotels |
+| GET | `/api/hotels/user/:userId` | Get user's hotel bookings |
+| POST | `/api/contact` | Submit contact form |
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Demo Credentials
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+For testing the login functionality:
+- **Username:** demo
+- **Password:** password
 
-### Code Splitting
+## License
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+This project is for educational purposes.
